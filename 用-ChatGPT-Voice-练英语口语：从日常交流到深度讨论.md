@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>用 ChatGPT Voice 练英语口语：从日常交流到深度讨论</h1><p>ChatGPT 的语音模式很适合拿来做英语口语陪练。</p><p>传统口语练习最大的困难往往不是缺少教材，而是缺少一个可以长期陪你说英语的人。真人外教成本高，语言交换对象时间不稳定，而自己跟读又缺少真正的互动。</p><p>语音 AI 的优势恰好在这里：可以随时开始、无限重复、模拟不同场景，也可以根据自己的水平调整语速、词汇和话题难度。</p><p>对于已经达到 <strong>B2 左右</strong>的学习者，目标不应该只是“能在餐厅点餐”或者“能在机场问路”，而应该逐渐变成：</p><ul><li><p>能连续表达几分钟</p></li><li><p>能清楚解释自己的观点</p></li><li><p>能给出原因和例子</p></li><li><p>能讨论比较抽象的问题</p></li><li><p>能应对追问</p></li><li><p>能用更自然的英语组织复杂想法</p></li><li><p>减少明显的中式英语表达</p></li></ul><hr><h2>1. 基础设置</h2><p>每次开始语音练习之前，可以先告诉 ChatGPT 你的水平以及你希望它怎么和你交流。</p><p>对于 B2 水平，可以使用下面这段 Prompt：</p><pre><code class="language-text">I am a Chinese English learner at around B2 level.
+ChatGPT 的语音模式很适合拿来做英语口语陪练。</p><p>传统口语练习最大的困难往往不是缺少教材，而是缺少一个可以长期陪你说英语的人。真人外教成本高，语言交换对象时间不稳定，而自己跟读又缺少真正的互动。</p><p>语音 AI 的优势恰好在这里：可以随时开始、无限重复、模拟不同场景，也可以根据自己的水平调整语速、词汇和话题难度。</p><p>对于已经达到 <strong>B2 左右</strong>的学习者，目标不应该只是“能在餐厅点餐”或者“能在机场问路”，而应该逐渐变成：</p><ul><li><p>能连续表达几分钟</p></li><li><p>能清楚解释自己的观点</p></li><li><p>能给出原因和例子</p></li><li><p>能讨论比较抽象的问题</p></li><li><p>能应对追问</p></li><li><p>能用更自然的英语组织复杂想法</p></li><li><p>减少明显的中式英语表达</p></li></ul><hr><h2>1. 基础设置</h2><p>每次开始语音练习之前，可以先告诉 ChatGPT 你的水平以及你希望它怎么和你交流。</p><p>对于 B2 水平，可以使用下面这段 Prompt：</p><pre><code class="language-text">I am a Chinese English learner at around B2 level.
 
 Please be my English speaking partner.
 
