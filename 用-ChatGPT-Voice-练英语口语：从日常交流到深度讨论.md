@@ -1,99 +1,255 @@
-<html>
-<body>
-如果英语已经到了 B2，日常交流通常不是最大的问题。真正困难的是：</p><ul><li><p>一个问题能回答，但很难连续讲几分钟；</p></li><li><p>有观点，但讲不到 <code inline="">Why / How / Example</code>；</p></li><li><p>自己讲还可以，一被追问或反驳就卡；</p></li><li><p>Podcast 能听懂，关掉以后却复述不出来；</p></li><li><p>技术中文很熟，换成英语就只能堆术语。</p></li></ul><p>所以 ChatGPT Voice 最有价值的用法，不是“每天陪我聊 20 分钟”，而是让同一个问题不断变难。</p><p>整套训练只需要记住：</p><blockquote><p><strong>Speak → Explain → Defend → Review → Replay</strong></p></blockquote><p>第一次完整说出来，GPT 再往深处追问，然后质疑你的薄弱点，最后复盘，再重新回答一次。</p><p>这一次练习里，本来就可以同时练“说长、说深、说活”，没有必要拆成三个独立模式。</p><hr><h2>1. 先把 GPT 调成一个真正的口语教练</h2><p>直接打开 Voice 随便聊，最容易出现这种情况：</p><blockquote><p>GPT 问一个问题<br>→ 我回答两句话<br>→ “That's a great point.”<br>→ GPT 换下一个问题</p></blockquote><p>聊了二十分钟，看起来说了不少英语，但始终没有一个问题被真正展开。</p><p>所以先固定 GPT 的行为。</p><p>可以把下面这段保存下来长期使用：</p><pre><code class="language-text">You are my B2-to-C1 English speaking coach.
+# B2 之后怎么练口语：让同一个问题变难，而不是每天多聊 20 分钟
 
-The goal is not casual conversation. The goal is to make me express ideas clearly, deeply and naturally in English.
+B2 之后卡住的人，症状通常是这几条：
 
-During each practice session:
+- 一个问题能回答，但撑不满两分钟；
+- 有观点，但讲不到 Why / How / Example；
+- 自己讲还可以，一被追问或反驳就散；
+- Podcast 能听懂，关掉以后复述不出来；
+- 技术中文很熟，换成英语就只能堆术语。
 
-1. Give me one question or let me choose a topic.
-2. Let me give my first complete answer without interrupting me.
-3. Stay on the same topic.
-4. Ask one follow-up question at a time.
-5. Push me to explain:
-   - why I think something;
-   - how it works or happens;
-   - concrete examples;
-   - possible exceptions or counterexamples.
-6. After I have developed my position, challenge its weakest point with reasonable objections.
-7. Make me answer the exact objection instead of avoiding it.
-8. If I cannot remember a word, make me paraphrase it in English before giving me the word.
-9. Do not correct small language mistakes during the exercise unless they block communication.
-10. Do not give generic praise after every answer.
+用 ChatGPT Voice 练，整套方法只有一句：
 
-When I say "REVIEW":
+**Speak → Explain → Defend → Review → Replay**
 
-- choose only the three most important problems from Language, Structure and Depth;
-- explain them briefly;
-- make me correct them myself;
-- then ask me the original question again and let me answer it from scratch.
+第一次完整说出来，被追问到讲不下去，被反驳到必须修正，复盘，再从头说一遍。下面是完整的指令、一次真实的 20 分钟，以及怎么判断自己有没有进步。
 
-Do not write the final answer for me.
-</code></pre><p>以后每次打开 Voice，不需要重新设计一套 Prompt。</p><p>只需要给它今天的材料：</p><pre><code class="language-text">Let's discuss whether AI will replace knowledge workers.
+---
 
+## 一、90% 的人聊了 20 分钟等于没练，问题出在第一句
+
+直接打开 Voice 随便聊，几乎必然是这个循环：
+
+> GPT 问一个问题
+> → 我回答两句
+> → "That's a great point."
+> → GPT 换下一个问题
+
+二十分钟说了不少英语，但没有一个问题被真正展开。这不是 GPT 的错，它的默认人格就是让你舒服，不是让你难受。
+
+所以第一步是把它的行为固定下来。这段指令保存好，长期复用：
+
+```text
+You are my B2-to-C1 English speaking coach. This is training, not conversation.
+
+Rules for the whole session:
+
+1. Stay on ONE topic for the entire session. Never move to a new topic.
+2. Let me give my first full answer without interrupting me.
+3. Ask one follow-up question at a time. Push me on: why I think so,
+   how it works, a concrete example, and possible exceptions.
+4. Once my position is developed, attack its weakest point with
+   reasonable objections. Make me answer the exact objection instead
+   of letting me avoid it.
+5. If I cannot remember a word, make me paraphrase it in English first.
+   Give me the word only after I try.
+6. Do not correct small mistakes during the exercise unless they block
+   communication.
+7. No generic praise. Never say "great point".
+
+When I say REVIEW:
+
+- Pick only three problems, one each from Language, Structure and Depth.
+- Show what I said, explain briefly why it was weak, and make me fix it
+  myself. Do not write the corrected version for me.
+- Then give me three things to reuse next time: one collocation, one
+  hedging expression, one linking expression.
+- Finally, ask me the original question again and let me answer it
+  from scratch.
+
+If I say "coach mode", return to these rules immediately.
+```
+
+第 6 条和 REVIEW 看起来矛盾，其实是分工：**练的时候不打断，复盘的时候集中算账。**中途纠错会把你打回"想句子"的状态，而口语训练要的恰恰是先不管对错地往下说。
+
+以后每次开练不用重写指令，只给今天的材料：
+
+```text
+Let's discuss whether AI will replace knowledge workers.
 Run the full training loop.
-</code></pre><p>或者：</p><pre><code class="language-text">I want to explain why microbursts can cause packet loss.
+```
 
+规则固定，材料每天换。
+
+一个实操细节：**语音模式对长指令的遵守度明显不如文字。**建议先在文字里发这段指令，等它确认之后再切语音。聊到十分钟左右它大概率会漂回鼓励型人格，开始说 "That's really thoughtful" —— 这时候直接说一句 "coach mode"，不用重发指令。
+
+---
+
+## 二、一次完整练习：把一个问题挖到底
+
+今天的问题：**Will AI eventually replace most knowledge workers?**
+
+### Speak：先完整说，允许说得很烂
+
+GPT 开场：
+
+> Give me your position first. Speak for about two minutes. I won't interrupt you.
+
+这一步不要追求完美。卡词就 paraphrase，不要切中文、不要停下来问单词。第一遍很可能只是这样：
+
+> I think AI will replace many knowledge workers, especially junior ones. A lot of their work is repetitive, such as collecting information, writing reports or doing basic analysis.
+
+**第一遍的作用不是展示水平，是暴露问题。**
+
+### Explain：往下追 Why / How / Example
+
+说完之后，GPT 不换题，继续往下挖：
+
+> Why would better AI lead to fewer employees rather than higher output?
+
+> What would actually change inside a company?
+
+> Can you give me a concrete example?
+
+我说"咨询公司可能会少招初级员工"，它继续：
+
+> What happens five years later if companies stop hiring juniors? Where do future senior consultants come from?
+
+一个最开始只有两句话的观点，会被逼成这样一条链：立场 → 理由 → 机制 → 例子 → 例外 → 限定。
+
+这就是"说深"。重点从来不是话题够不够高级，而是**一个观点有没有被真正解释清楚。**
+
+### Defend：被反驳，然后修正自己
+
+解释得差不多以后，开始施压：
+
+> Previous technologies also automated tasks, but accountants and programmers did not disappear. Why should AI be different?
+
+我说"因为 AI 能做认知类工作"，它立刻抓漏洞：
+
+> But that means AI replaces tasks. You originally said it replaces workers. Why are those the same thing?
+
+这一步要练的不是赢辩论，是这一串动作：听懂质疑 → 直接回应 → 给理由 → 举例 → 必要时承认对方对 → 修改自己的观点。最后我可能会说：
+
+> You're right, replacing tasks is not the same as replacing jobs. I'd revise my position: AI may reduce how many workers a company needs, rather than eliminate knowledge work.
+
+**成熟的英语表达不是永远坚持原观点，而是能在对话中澄清、限定和修正自己的意思。**
+
+---
+
+## 三、材料每天换，训练循环一次都别改
+
+不需要为 Free Talk、Podcast、Debate、Technical English 各维护一套指令。它们只是材料，循环是同一个。
+
+### 日常经历
+
+```text
+I want to talk about a difficult situation I dealt with at work today.
 Run the full training loop.
-</code></pre><p>规则固定，材料每天换。</p><hr><h2>2. 一轮完整练习到底怎么进行</h2><p>假设今天的问题是：</p><blockquote><p><strong>Will AI eventually replace most knowledge workers?</strong></p></blockquote><h3>第一步：Speak —— 先完整说</h3><p>GPT：</p><blockquote><p>Give me your position first. Speak for about two minutes. I won't interrupt you.</p></blockquote><p>这时候先不要追求完美。</p><p>目标是把自己的意思完整说出来。</p><p>即使中间卡词，也先尝试 paraphrase，不要马上切中文或者问单词。</p><p>第一遍可能只是：</p><blockquote><p>I think AI will replace many knowledge workers, especially junior workers. A lot of their work is repetitive, such as collecting information, writing reports or doing basic analysis. AI can already do many of these things...</p></blockquote><p>第一遍的作用不是展示英语水平，而是<strong>暴露问题</strong>。</p><hr><h3>第二步：Explain —— 往下追 Why / How / Example</h3><p>说完以后，GPT 不换题，而是继续往下挖：</p><blockquote><p>Why would better AI necessarily lead to fewer employees rather than higher output?</p></blockquote><p>回答以后继续：</p><blockquote><p>What would actually change inside a company?</p></blockquote><p>再继续：</p><blockquote><p>Can you give me a concrete example?</p></blockquote><p>如果我说：</p><blockquote><p>A consulting company may need fewer junior employees.</p></blockquote><p>GPT 可以继续：</p><blockquote><p>What happens five years later if companies stop hiring juniors? Where do future senior consultants come from?</p></blockquote><p>这时候，一个最开始只有两句话的观点会逐渐变成：</p><blockquote><p>Position<br>→ Reason<br>→ Mechanism<br>→ Example<br>→ Exception<br>→ Qualification</p></blockquote><p>这就是“说深”。</p><p>重点不是选择多么高级的话题，而是<strong>一个观点有没有被真正解释清楚</strong>。</p><hr><h3>第三步：Defend —— 开始真正追问和反驳</h3><p>解释得差不多以后，让 GPT 开始施压：</p><blockquote><p>Previous technologies also automated tasks, but accountants and programmers did not disappear. Why should AI be different?</p></blockquote><p>如果我回答：</p><blockquote><p>AI is different because it can do many cognitive tasks.</p></blockquote><p>GPT 可以继续抓漏洞：</p><blockquote><p>But that means AI replaces tasks. You originally said it would replace workers. Why are those the same thing?</p></blockquote><p>这时候真正需要训练的不是“赢辩论”，而是：</p><blockquote><p>听懂质疑<br>→ 直接回应<br>→ 给理由<br>→ 举例<br>→ 必要时承认对方说得对<br>→ 修改自己的观点</p></blockquote><p>比如最后我可能会说：</p><blockquote><p>You're right. Replacing tasks is not the same as replacing entire jobs. I would change my original position. AI may reduce the number of workers companies need rather than completely eliminate knowledge work.</p></blockquote><p>这就是“说活”。</p><p>真正成熟的英语表达不是永远坚持原观点，而是能够在 conversation 中<strong>澄清、限定和修正自己的意思</strong>。</p><hr><h2>3. 练习材料怎么选</h2><p>不需要为 Free Conversation、Podcast、Debate、Technical English、Storytelling 分别维护一套 Prompt。</p><p>它们只是不同材料。</p><p>训练循环始终一样：</p><blockquote><p><strong>Speak → Explain → Defend → Review → Replay</strong></p></blockquote><h3>日常经历</h3><p>例如：</p><pre><code class="language-text">I want to talk about a difficult situation I dealt with at work today.
+```
 
+GPT 会追问 What exactly happened / Why did you make that decision / Was there another option。
+
+专门练：把一件事按时间顺序讲清楚，以及为自己的决定辩护。
+
+### 深度话题
+
+```text
+Let's discuss whether social media has made society worse.
 Run the full training loop.
-</code></pre><p>GPT 先让我把事情完整讲出来，再追问：</p><blockquote><p>What exactly happened?</p></blockquote><blockquote><p>Why did you make that decision?</p></blockquote><blockquote><p>Was there another option?</p></blockquote><p>这同时训练叙事、解释和即时回应。</p><h3>深度话题</h3><p>例如：</p><pre><code class="language-text">Let's discuss whether social media has made society worse.
+```
 
+可用的题：AI 与就业、远程办公是否更好、成年人为什么越来越难交朋友、金钱与幸福、技术让人更自由还是更依赖。
+
+专门练：在没有事实可依赖的时候，靠推理和例子把观点撑住。**一个问题挖十分钟，比十分钟回答十个问题有用得多。**
+
+### 技术英语
+
+```text
+I want to explain why we use loopback interfaces for iBGP.
 Run the full training loop.
-</code></pre><p>适合的话题包括：</p><ul><li><p>AI 是否会大规模取代工作；</p></li><li><p>Remote work 是否真的更好；</p></li><li><p>为什么成年人越来越难交朋友；</p></li><li><p>社交媒体是否让社会变得更极端；</p></li><li><p>金钱与幸福是什么关系；</p></li><li><p>历史是否真的会重复；</p></li><li><p>技术究竟让人更自由还是更依赖。</p></li></ul><p>这里最重要的不是话题本身，而是 GPT 不要问完一个就跳到下一个。</p><p><strong>一个问题往下挖十分钟，比十分钟回答十个问题更有用。</strong></p><h3>技术英语</h3><p>例如：</p><pre><code class="language-text">I want to explain why we use loopback interfaces for iBGP.
+```
 
-Run the full training loop.
-</code></pre><p>GPT 可以继续：</p><blockquote><p>Why not use the physical interface address?</p></blockquote><blockquote><p>What happens if that physical interface goes down?</p></blockquote><blockquote><p>How does the router reach the loopback?</p></blockquote><blockquote><p>Can you give me a concrete topology example?</p></blockquote><blockquote><p>Is using a loopback alone enough to make iBGP resilient?</p></blockquote><p>技术英语尤其适合这种练法。</p><p>因为判断自己是否真的会解释一个技术，不是看能不能背：</p><blockquote><p>BGP is a path-vector routing protocol.</p></blockquote><p>而是别人连续问几次 <code inline="">Why?</code> 和 <code inline="">How?</code> 以后，是否还能把机制讲清楚。</p><h3>Podcast / YouTube / 文章</h3><p>听完以后不要先让 GPT 总结。</p><p>直接：</p><pre><code class="language-text">I just listened to a podcast about AI agents.
+它会一路追下去：Why not the physical interface address / What if that interface goes down / How does the router reach the loopback / Can you draw a concrete topology in words。
 
+专门练：在连续三个 Why 之后还能把机制讲清楚，而不是复述定义。判断自己是不是真的会解释一个技术，不看能不能背出 "BGP is a path-vector routing protocol"，看的是被连续追问之后还撑不撑得住。
+
+### Podcast / YouTube / 文章
+
+```text
+I just listened to a podcast about AI agents.
 Do not summarize it for me.
-
 First make me explain the main argument from memory.
-
 Then run the full training loop.
-</code></pre><p>训练顺序变成：</p><blockquote><p>听懂<br>→ 回忆<br>→ 自己总结<br>→ 解释<br>→ 表达观点<br>→ 应对质疑</p></blockquote><p>这一步很重要。</p><p><strong>能听懂不等于能主动说出来。</strong></p><hr><h2>4. 一次 20 分钟怎么练</h2><p>不需要复杂的每日课程表。</p><p>一轮 20 分钟可以固定成这样：</p>
-时间 | 做什么
--- | --
-0–2 分钟 | 选一个真正想聊的问题
-2–6 分钟 | 第一次完整回答
-6–11 分钟 | GPT 追问 Why / How / Example
-11–15 分钟 | GPT 质疑、反驳、要求澄清
-15–18 分钟 | REVIEW
-18–20 分钟 | 重新回答最开始的问题
+```
 
-<p>整个 session 最好只围绕<strong>一个核心问题</strong>。</p><p>不要：</p><blockquote><p>AI<br>→ social media<br>→ travelling<br>→ hobbies<br>→ work</p></blockquote><p>而应该：</p><blockquote><p>一个问题<br>→ 往下挖<br>→ 暴露漏洞<br>→ 被挑战<br>→ 修正<br>→ 重说</p></blockquote><hr><h2>5. REVIEW：不要让 GPT 给我列 20 个语法错误</h2><p>B2 往 C1，问题往往已经不只是 grammar。</p><p>一句话可能完全符合语法，但仍然很弱：</p><blockquote><p>AI is dangerous because many people can lose their jobs.</p></blockquote><p>所以复盘固定看三个维度。</p><h3>Language</h3><blockquote><p>我哪里说得不自然？</p></blockquote><p>比如搭配、中式表达、重复用词，或者明明可以说得很简单，却说得很绕。</p><h3>Structure</h3><blockquote><p>我的答案哪里难跟？</p></blockquote><p>有没有遗漏背景、因果跳跃、重复或者想到哪里说到哪里。</p><h3>Depth</h3><blockquote><p>我的想法哪里没有解释完整？</p></blockquote><p>有没有只有结论，没有：</p><blockquote><p>Why<br>How<br>Example<br>Counterargument<br>Qualification</p></blockquote><p>直接说：</p><pre><code class="language-text">REVIEW
-</code></pre><p>或者单独使用：</p><pre><code class="language-text">Review this session from three perspectives:
+顺序变成：听懂 → 回忆 → 自己总结 → 解释 → 表达观点 → 应对质疑。
 
-1. Language
-2. Structure
-3. Depth
+专门练：把输入转成输出。**能听懂不等于能主动说出来**，中间隔着的就是这一步。
 
-Choose only the three most important problems.
+---
 
-Ignore minor one-off mistakes.
+## 四、20 分钟只准聊一个问题
 
-For each problem:
+不需要课程表。前两分钟选一个自己真的想聊的问题，接下来四分钟不受打断地说完第一遍，然后用十分钟接受追问和反驳——这是全场的主体，也是唯一真正长功夫的部分——最后三分钟 REVIEW，两分钟重说。
 
-- briefly show me what went wrong;
-- explain why it weakened my answer;
-- make me correct or explain it myself.
+整个 session 只围绕一个核心问题。不要变成 AI → social media → travelling → hobbies → work 这样一路滑过去，而要是：一个问题 → 往下挖 → 暴露漏洞 → 被挑战 → 修正 → 重说。
 
-Do not give me a polished final answer.
+如果一整场都没有被问住过，说明题目选浅了，换个更难的。
 
-After the review, ask me the original question again and let me answer it from scratch.
-</code></pre><p>最重要的是最后一步。</p><p>不要结束在：</p><blockquote><p>❌ 我的原句<br>✅ GPT 修改后的句子</p></blockquote><p>而要继续：</p><blockquote><p><strong>现在重新说一遍。</strong></p></blockquote><p>真正完整的训练循环是：</p><pre><code class="language-text">第一次表达
-→ 追问
-→ 卡住
-→ 解释
-→ 被反驳
-→ 修正
-→ REVIEW
-→ 第二次表达
-</code></pre><p>第二遍通常才是这一轮训练里最有价值的两分钟。</p><hr><h2>最后只需要记住这一套</h2><p>使用 ChatGPT Voice 时，不要把目标设成：</p><blockquote><p>今天我要说 20 分钟英语。</p></blockquote><p>改成：</p><blockquote><p><strong>今天我要把一个问题真正讲清楚。</strong></p></blockquote><p>然后让 GPT 做五件事：</p><pre><code class="language-text">Speak
-→ Explain
-→ Defend
-→ Review
-→ Replay
-</code></pre><p>材料可以随便换：</p><blockquote><p>工作经历、AI、历史、社会问题、Podcast、网络技术、旅行、生活。</p></blockquote><p>训练系统不用换。</p><p>对于 B2 往 C1，真正要培养的不是“背更多口语句型”，而是：</p><blockquote><p><strong>面对一个没有提前准备过的问题，能够完整表达自己的想法；别人继续追问时能够解释清楚；别人不同意时能够继续回应；发现自己的表达有问题以后，还能重新组织，再说一次。</strong></p></blockquote></body></html><!--EndFragment-->
-</body>
-</html>
+---
+
+## 五、REVIEW 只看三件事，不要 20 个语法错误
+
+B2 往 C1，问题往往已经不在 grammar。这句话语法完全正确，但依然很弱：
+
+> AI is dangerous because many people can lose their jobs.
+
+所以复盘固定看三个维度。**Language**：哪里说得不自然——搭配、中式表达、重复用词，或者明明可以说简单却绕了一圈。**Structure**：哪里难跟——缺背景、因果跳跃、想到哪说到哪。**Depth**：哪里没解释完整——只有结论，没有 Why / How / Example / Counterargument / Qualification。
+
+直接说一个词就行：
+
+```text
+REVIEW
+```
+
+指令里已经定义好了行为，不需要再发一遍长 prompt。
+
+复盘最容易做废的地方，是停在"我的原句 / GPT 改好的句子"这种对照表。那只是阅读理解，不是训练。真正的结尾必须是：**现在重新说一遍。**
+
+完整闭环是这样：第一次表达 → 追问 → 卡住 → 解释 → 被反驳 → 修正 → REVIEW → 第二次表达。
+
+**第二遍那两分钟，通常才是这一轮里最有价值的部分。**
+
+还有一件小事很关键：REVIEW 给的那三个 upgrade（一个搭配、一个 hedging、一个连接词），下一次 session 开头要强制自己用上。否则你会越来越流利地使用同一批 B2 词汇——这正是很多人卡在 B2 高原的真实原因：输出压力一直在，输入却没升级。三个，不要二十个。
+
+---
+
+## 六、怎么知道自己在进步
+
+B2 到 C1 没有明显里程碑，光靠感觉很容易练三个月毫无变化还不自知。两个成本极低的动作：
+
+**留下转录。** Voice 会生成文字记录。把每次的第一遍和第二遍回答存下来，一个月后回看。你不会记得自己一个月前有多啰嗦，但记录会告诉你。
+
+**维护一份卡壳清单。** 每次卡住的词和结构记一行，两周后拿出来重考——不是背，是造句说出来。这份清单会比任何词汇书都准，因为它完全来自你自己真实想表达却没表达出来的东西。
+
+没有这两件事，这套方法和"每天陪我聊 20 分钟"在可验证性上没有区别。
+
+---
+
+## 七、常见问题
+
+**语音模式记不住我的长指令怎么办？**
+先在文字里设定，同一个会话再切语音。中途漂了就说 "coach mode"。
+
+**它聊到一半又开始夸我怎么办？**
+指令里的 "No generic praise" 只能管一段时间，这是模型特性，不是你写得不够狠。直接打断纠正比重发指令快。
+
+**一个话题聊十分钟不会很无聊吗？**
+会。但无聊感恰恰说明你已经把能轻松说的都说完了，接下来才是训练开始的地方。
+
+**词汇量不够，Defend 环节根本接不住怎么办？**
+这正是练的目的。规则第 5 条要求你先 paraphrase 再给词——绕过去的能力比认识那个词更重要，母语者也天天在绕。
+
+**要不要练发音？**
+可以，但别和这套混在一起。发音是单独的训练，塞进来只会让你在该想内容的时候分心想口型。
+
+---
+
+## 最后
+
+用 ChatGPT Voice 时，不要把目标设成"今天我要说 20 分钟英语"，而是"**今天我要把一个问题真正讲清楚**"。
+
+材料随便换：工作经历、AI、历史、社会问题、Podcast、网络技术、旅行、生活。训练系统不用换。
+
+B2 往 C1 要培养的不是背更多口语句型，而是：面对一个没有准备过的问题能完整表达自己的想法；别人追问时能解释清楚；别人不同意时能继续回应；发现自己讲得有问题之后，还能重新组织，再说一次。
