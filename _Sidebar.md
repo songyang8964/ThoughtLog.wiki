@@ -29,6 +29,20 @@
 - [[Datacom-HCIP-27 网络设备安全特性]]
 - [[Datacom-HCIP-28 交换机堆叠与集群]]
 - [[Datacom-HCIP-29 大型WLAN组网部署]]
+- [[Datacom-HCIE-04 IGP高级特性（一） OSPF高级特性]]
+- [[Datacom-HCIE-05 IGP高级特性（二） IS-IS高级特性]]
+- [[Datacom-HCIE-06 BGP基础原理]]
+- [[Datacom-HCIE-07 BGP路由控制 高级路由匹配工具]]
+- [[Datacom-HCIE-08 BGP高级特性 ORF 4字节AS等特性介绍]]
+- [[Datacom-HCIE-09 IPv6协议基础 报文格式 地址分类]]
+- [[Datacom-HCIE-11 IPv6过渡技术 隧道和地址转换]]
+- [[Datacom-HCIE-12 QoS基本原理]]
+- [[Datacom-HCIE-13 VXLAN与园区网络虚拟化]]
+- [[Datacom-HCIE-14 Segment Routing简介]]
+- [[Datacom-HCIE-15 SRv6原理与配置]]
+- [[Datacom-HCIE-10 IPv6路由 静态路由 OSPFv3 IS-IS BGP]]
+- [[Datacom-HCIE-16 网络安全技术（一） 以太网交换安全]]
+- [[Datacom-HCIE-17 网络安全技术（二） 防火墙高级特性]]
 
 ### Programming
 
@@ -45,4 +59,6 @@
 ### Ideas
 
 ### Life
+
+
 
