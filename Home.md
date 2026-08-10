@@ -2,7 +2,7 @@
 
 I'm interested in understanding how things work.
 
-Computers. Networks. Intelligence. History. People. Civilization.
+Computers. Intelligence. History. People. Civilization.
 
 This is a collection of things I learn, questions I think about, and ideas I don't want to forget.
 
