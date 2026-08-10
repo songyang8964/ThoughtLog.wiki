@@ -81,6 +81,18 @@ RR将一条BGP路由进行反射时会在反射出去的路由中增加Originato
 R2发送给R1的路由，经过R1反射给R3时除了添加Originator_ID之外还会添加Cluster_List：10.0.1.1。R3再次反射给R4时， Cluster_List值为：10.0.3.3 10.0.1.1，R4再次反射给R1时Cluster_List值为：10.0.4.410.0.3.3 10.0.1.1。  
 当R4将路由反射给R1时，R1发现Cluster_List包含了自身Cluster_ID，判断存在环路，从而忽略该路由更新。
 
+R2 是普通 client,把路由发给 R1。R1 是 RR,cluster 是 10.0.1.1,它反射给 R3 时打上 Originator_ID=10.0.2.2(记录这条路由最初是 R2 发出来的),同时打上 Cluster_List:10.0.1.1(记录路由经过了我这个 cluster)。R3 也是 RR,cluster 是 10.0.3.3,它再反射给 R4 时,Originator_ID 不变还是 10.0.2.2,但 Cluster_List 前面追加自己的 cluster ID,变成 10.0.3.3 10.0.1.1。R4 同理,再往下反射时会变成 10.0.4.4 10.0.3.3 10.0.1.1,然后这条路由沿着 R4→R1 这条物理链路又送回到了 R1。
+
+关键点来了:这条路由回到 R1 手上时,Originator_ID 始终是 10.0.2.2,也就是 R2 的 router-id,从头到尾没变过。如果 R1 只靠 Originator_ID 判环,它检查的是"这条路由的 Originator_ID 是不是等于我自己的 router-id(10.0.1.1)",答案永远是否,因为 R1 根本不是这条路由的始发者,R2 才是。所以单靠 Originator_ID,R1 完全发现不了这是一条绕了一圈又回到自己手里的路由,环路会一直转下去。
+
+真正救场的是 Cluster_List。R1 拿到这条从 R4 反射回来的路由时,Cluster_List 里已经明明白白写着 10.0.1.1(R1 自己的 cluster ID),因为它之前反射给 R3 的时候就把这个值加进去了。R1 一看自己的 cluster ID 已经在列表里,立刻判断"这条路由已经经过我这个 cluster 了,是环路",于是丢弃,不再继续反射给 R4 之外的邻居。
+
+所以两者分工是这样的:
+
+Originator_ID 保护的是"始发路由的那台 client 自己",防的是路由绕一圈又发回给最初宣告它的那台设备(R2)。这是单值比较,查一次就够,专门堵住"回到出发点"这一种情况。
+
+Cluster_List 保护的是"反射路径上经过的每一个 cluster",因为反射域里可能有多个 RR(多个 cluster)彼此级联或者形成环状拓扑,路由完全可能不回到 R2,而是在 R1、R3、R4 这几个 RR 之间打转。这种情况下 Originator_ID 值一直不变、抓不到问题,必须靠 Cluster_List 这种类似 AS_Path 的路径记录机制,让每台 RR 都能查"这条路由是不是已经进过我这个 cluster",才能在多 RR 拓扑里彻底堵死环路
+
 # RR应用举例
 
 ![](assets/datacom-hcip-15/image-008-fae82312e1.png)  
