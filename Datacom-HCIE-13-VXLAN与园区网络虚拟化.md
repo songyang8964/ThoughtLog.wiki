@@ -174,6 +174,56 @@ Spine节点执行路由转发，转发时不感知VXLAN。Leaf节点负责资源
 ## VXLAN的报文格式
 
 ![](assets/datacom-hcie-13/image-009-fbe7748097.png)
+### 一、封装的本质：在前面加字节
+
+一个网络包在线路上就是一串bit，从头发到尾。接收方从头开始读，先读到什么就当作什么头部。
+
+虚拟机发出的原始以太网帧本来是这样一串：
+
+```
+[以太网头][IP头][数据]
+```
+
+VXLAN封装做的事，就是在这串东西前面再摞上几段新的头：
+
+```
+[Outer Ethernet][Outer IP][Outer UDP][VXLAN header][Inner Ethernet][Inner IP][Payload]
+                                                    └────────── 原始帧，一字节未动 ─────────┘
+```
+
+封装不是把原来的东西塞进容器里变形，就是单纯在它前面加字节。
+
+###"MAC in UDP"和"以太网帧封装在IP报文里"是同一件事
+
+两句话说的是同一串bit，区别只在于从哪一格开始往后数。
+
+**从 Outer IP header 开始数** —— 后面所有内容凑在一起正好是一个标准IP报文，其数据部分是"Outer UDP + VXLAN header + 原始帧"。所以说：以太网帧封装在IP报文里。
+
+**从 Outer UDP header 开始数** —— 后面的数据部分是"VXLAN header + 原始帧"，核心就是一个完整的MAC帧。所以说：MAC in UDP。
+
+不是两种封装方式，是同一个结构的两个描述起点。
+
+
+### 三、L2 over L3
+
+- **L2** 指里面那段 `Inner Ethernet + Inner IP + Payload`。这是虚拟机发出的原始二层帧，ARP、MAC寻址等二层语义完整保留，虚拟机以为自己就在一个普通二层网络里。
+- **L3** 指外面那段，从 `Outer IP header` 起，是一个标准IP报文，能在任何三层路由网络里转发。
+- **over** 就是"被背着走"——L2那段东西，被L3那段东西背着走。
+
+完整的原始二层帧被当作数据整体塞进外层IP包。对端VTEP解封装时原样取出，交给目的虚拟机的还是它本该收到的那个完整帧。在物理网络里传输时，交换机路由器只看外层IP头做转发决策——查路由表、走ECMP、处理TTL，和转发普通IP包没有区别，完全不知道里面装的是什么。
+
+**内层是二层帧，底层承载它的是纯三层IP转发，这就是L2 over L3**
+
+
+### 字段解释
+
+| 层次 | 关键内容 |
+|------|---------|
+| Outer Ethernet header | 下一跳MAC，每经一跳被替换 |
+| Outer IP header | 源IP = 本端VTEP，目的IP = 对端VTEP |
+| Outer UDP header | 目的端口固定4789；源端口由内层五元组hash生成，供underlay做ECMP |
+| VXLAN header | 8字节 = Flags(8bit，固定00001000) + Reserved(24bit) + **VNI(24bit)** + Reserved(8bit) |
+| Inner Ethernet / IP / Payload | 原始二层帧，原封不动 |
 
 ## NVE
 
