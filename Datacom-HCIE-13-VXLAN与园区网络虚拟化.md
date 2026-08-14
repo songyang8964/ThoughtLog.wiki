@@ -311,18 +311,29 @@ PC2（192.168.1.2/24）接SW2，SW2用**VLAN绑定方式**：VLAN 10关联BD 10�
 ## Border与Edge 网关
 
 ![](assets/datacom-hcie-13/image-014-e99785c3f0.png)  
-Edge：VXLAN网络的边缘接入设备，传统网络的流量由此进入VXLAN网络。  
-Border：VXLAN网络和外部网络通信的节点，用于外部流量进入VXLAN网络或VXLAN内部流量访问外部，一般连接具有三层转发能力的设备（如Router、Firewall）。  
+
+Edge和Border描述的是流量进出VXLAN网络的功能角色，和Leaf/Spine（物理拓扑位置）是不同维度的分类。
+Edge连终端，是流量的入口；Border连外部网络，是流量的出口。VXLAN内部流量（虚拟机之间）只走Edge，不经过Border；只要跨越VXLAN网络边界，就必须经过Border。
+
+### Edge：对内入口
+
+VXLAN网络最外圈的接入设备，PC、服务器接在它上面。传统的、未封装的以太网流量要进VXLAN网络，必须先经过Edge做VXLAN封装。
+
+Edge本质上就是VTEP，只是从"拓扑角色"角度换了个名字。
+
+### Border：对外出口
+
+VXLAN网络和外部网络（互联网、总部网络）之间的关口，处理两个方向：外部流量进入VXLAN、VXLAN内部流量访问外部。连接的对象通常是路由器、防火墙这类具备三层转发能力的设备 
 ![](assets/datacom-hcie-13/image-015-e2e4f27190.png)
 
-### VXLAN基本概念：VBDIF
+## VXLAN基本概念：VBDIF
 
 ![](assets/datacom-hcie-13/image-016-0da0e88543.png)  
 类似于传统网络中采用VLANIF实现不同广播域互通，在VXLAN中引入了VBDIF的概念。  
 VBDIF接口在VXLAN三层网关上配置，是基于BD创建的三层逻辑接口。  
 通过VBDIF接口可实现不同网段的用户通过VXLAN网络通信，及VXLAN网络和非VXLAN网络间的通信，也可实现二层网络接入三层网络。
 
-### VXLAN基本概念：分布式与集中式网关
+## VXLAN基本概念：分布式与集中式网关
 
 ![](assets/datacom-hcie-13/image-017-b74257548c.png)
 
