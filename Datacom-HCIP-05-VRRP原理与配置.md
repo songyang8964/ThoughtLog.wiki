@@ -22,6 +22,7 @@
 - [VRRP基本配置](#vrrp基本配置)
   - [VRRP常用配置命令](#vrrp常用配置命令)
   - [VRRP基础配置实例](#vrrp基础配置实例)
+- [VRRP上下行不同步问题与解决方案](#VRRP上下行不同步问题与解决方案)
 
 局域网中的用户终端通常采用配置一个默认网关的形式访问外部网络，如果默认网关设备发生故障，那么所有用户终端访问外部网络的流量将会中断。可以通过部署多个网关的方式来解决单点故障，但是需要解决多个网关之间的冲突问题。  
 VRRP（Virtual Router Redundancy Protocol，虚拟路由器冗余协议）既能够实现网关的备份，又能解决多个网关之间互相冲突的问题，从而提高网络可靠性。  
@@ -541,16 +542,18 @@ VRRP基础配置验证
  Config type : normal-vrrp
 ```
 ---
-## VRRP上下行不同步问题与解决方案
-<img width="2720" height="1800" alt="r1_r2_dual_vrrp_topology_corrected" src="https://github.com/user-attachments/assets/a3a5d0a8-c37e-4fd8-92c7-aba004f5f729" />
-R1、R2之间无直连链路，两者分别通过上、下两台共享SW连接：
+# VRRP上下行不同步问题与解决方案
+
+R1、R2之间无直连链路，两者分别通过
+<img width="227" height="150" alt="r1_r2_dual_vrrp_topology_corrected" src="https://github.com/user-attachments/assets/2ef02553-259a-41af-946e-458147fe0936" />
+上、下两台共享SW连接：
 
 - 上行：192.1 — 上行SW — R1(192.100)/R2(192.200)，VRRP组1，VIP=192.254
 - 下行：R1(10.100)/R2(10.200) — 下行SW — 10.1，VRRP组2，VIP=10.254
 
 正常状态下两组均以R1为Master。
 
-### 故障如何形成黑洞
+## 故障如何形成黑洞
 
 R1的下行接口（10.100）物理故障：
 
@@ -559,7 +562,7 @@ R1的下行接口（10.100）物理故障：
 
 根因：两个VRRP组各自独立选举，不共享状态。
 
-### 核心思路
+## 核心思路
 
 让一方的故障状态能够影响另一方的选举结果。实现路径分两条：
 
@@ -628,7 +631,7 @@ VGMP（VRRP Group Management Protocol）是华为的私有协议，**专用于�
 
 VGMP只解决"谁是主、谁是备"的判定问题，备用设备要具备无缝接管能力还需HRP（Huawei Redundancy Protocol）协议配合，负责将主设备的配置和会话表项实时同步到备用设备。
 
-### 方案选型
+## 方案选型
 
 - 仅2个VRRP组、接口物理状态足以反映故障：track interface，配置最简单。
 - 需要探测本地接口之外的可达性：BFD或NQA，追求极致切换速度选BFD，追求配置简单和诊断信息丰富选NQA。
