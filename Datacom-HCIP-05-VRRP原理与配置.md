@@ -543,10 +543,7 @@ VRRP基础配置验证
 ```
 ---
 # VRRP上下行不同步问题与解决方案
-
-R1、R2之间无直连链路，两者分别通过
-<img width="227" height="150" alt="r1_r2_dual_vrrp_topology_corrected" src="https://github.com/user-attachments/assets/2ef02553-259a-41af-946e-458147fe0936" />
-上、下两台共享SW连接：
+<img width="1800" height="1074" alt="image" src="https://github.com/user-attachments/assets/b7666331-2f90-4ca5-9a17-0a317897245f" />
 
 - 上行：192.1 — 上行SW — R1(192.100)/R2(192.200)，VRRP组1，VIP=192.254
 - 下行：R1(10.100)/R2(10.200) — 下行SW — 10.1，VRRP组2，VIP=10.254
