@@ -147,7 +147,7 @@ VRRP完成主备选举（或切换）后，新Master会立即发送免费ARP报�
 更新交换机MAC地址表，将虚拟MAC对应的转发端口切换至新Master所在端口。
 **顺带**更新终端主机ARP缓存表，使其立即将发往虚拟IP的流量导向新Master，无需等待ARP表项自然老化（通常为分钟级）。
 
-为什么是顺带？因为VRRP Advertisement报文本身也可完成上述更新（其源MAC同样是虚拟MAC）：
+为什么是顺带？因为VRRP Advertisement报文本身也可完成上述更新（其源MAC同样是虚拟MAC）
 
 
 ## VRRP主备切换
