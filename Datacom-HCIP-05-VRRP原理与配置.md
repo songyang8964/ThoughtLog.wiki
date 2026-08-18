@@ -128,6 +128,28 @@ VRRP优先级相等时主备选举过程
 
 ![](assets/datacom-hcip-05/image-010-5be3a17e53.png)
 
+### 免费ARP与VRRP
+正常ARP请求问的是"别人的IP对应哪个MAC"；免费ARP特殊在源IP=目的IP=自己的IP，本质是设备主动向全网广播"这个IP现在归我"。
+
+报文特征：源IP=目的IP=（虚拟）IP，源MAC=（虚拟）MAC，目的MAC为广播地址FF:FF:FF:FF:FF:FF。
+
+作用：
+
+检测IP冲突：广播出去后如果有设备应答，说明该IP已被占用。
+更新全网设备ARP缓存：即使没冲突，同网段所有设备收到后也会主动刷新/新增自己ARP表里对应的记录。
+
+一般IPV4里设备获取新IP都会发送免费ARP（DHCP获取到新地址后, 静态配置IP生效时, 网卡up、接口重启, 主备切换、故障恢复后）
+
+VRRP完成主备选举（或切换）后，新Master会立即发送免费ARP报文，将虚拟MAC地址通告给同网段设备。
+
+**在VRRP场景下的作用：**
+
+更新交换机MAC地址表，将虚拟MAC对应的转发端口切换至新Master所在端口。
+**顺带**更新终端主机ARP缓存表，使其立即将发往虚拟IP的流量导向新Master，无需等待ARP表项自然老化（通常为分钟级）。
+
+为什么是顺带？因为VRRP Advertisement报文本身也可完成上述更新（其源MAC同样是虚拟MAC）：
+
+
 ## VRRP主备切换
 
 ![](assets/datacom-hcip-05/image-011-7621dea070.png)
