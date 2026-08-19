@@ -139,7 +139,8 @@
 zone；本例2中PC访问Internet的流量实际上是从trust zone到达untrust zone。  
 ![](assets/hcip-26/image-008-7e94e552cc.png)
 
-<img width="680" height="450" alt="image" src="https://github.com/user-attachments/assets/d1886ad2-d6d6-4ff8-ad11-106628a8366a" />
+<img width="480" height="350" alt="image" src="https://github.com/user-attachments/assets/d1886ad2-d6d6-4ff8-ad11-106628a8366a" />
+
 区域指的是防火墙的物理接口所连接的网段。 这里的PC4 Ping PC1, 虽然是同区域，但是其实是trust Ping Local, 所以需要在防火墙上配置安全策略或者在接口视图下执行（service-manage ping permit）
 
 
