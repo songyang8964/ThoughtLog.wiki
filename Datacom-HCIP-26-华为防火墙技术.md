@@ -299,7 +299,7 @@ FTP用两条独立的连接工作，主动/被动模式的区别，就是数据�
 
 结果：这个包在会话表里找不到匹配项，被当成一条全新的、外部主动发起的连接，直接走默认安全策略（外网→内网默认拒绝）
 
-## ASPF (应用层特殊包过滤)与Server-map
+## ASPF与Server-map
 
 ### 定义
 - ASPF：Application Specific Packet Filter，基于状态的应用层报文过滤功能。
