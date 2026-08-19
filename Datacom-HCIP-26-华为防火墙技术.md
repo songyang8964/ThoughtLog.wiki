@@ -56,7 +56,7 @@
 防病毒
 
 ## 什么是防火墙？
-
+**本质也是路由器，比起路由器多了更为丰富的流量控制功能**， 流量控制功能基于**安全策略**这一技术
 在通信领域，防火墙是一种安全设备。它用于保护一个网络区域免受来自另一个网络区域的攻击和入侵，通常被应用于网络边界，例如企业互联网出口、企业内部业务边界、数据中心边界等。  
 防火墙根据设备形态分为，框式防火墙、盒式防火墙和软件防火墙，支持在云上云下灵活部署。  
 ![](assets/hcip-26/image-002-8bc70dc7a7.png)
@@ -149,7 +149,7 @@ zone；本例2中PC访问Internet的流量实际上是从trust zone到达untrust
 
 ### 什么是首包
 
-首包判定**只对TCP和ICMP有意义**——只有这两个协议受状态检测（link-state check）约束，报文类型不对就不能建新会话：
+基于IPV4的单播都可算是首包，代表如下：
 - TCP：SYN报文
 - ICMP：Echo Request（Ping请求报文，Echo Reply不算首包）
 - UDP
@@ -168,7 +168,6 @@ zone；本例2中PC访问Internet的流量实际上是从trust zone到达untrust
 ```
 排障用 `display firewall statistic system discard` 区分丢包原因（Session miss / Policy deny 等）。
 
----
 
 ## 状态检测开启和关闭的区别
 
