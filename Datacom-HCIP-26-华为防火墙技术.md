@@ -139,6 +139,10 @@
 zone；本例2中PC访问Internet的流量实际上是从trust zone到达untrust zone。  
 ![](assets/hcip-26/image-008-7e94e552cc.png)
 
+<img width="680" height="450" alt="image" src="https://github.com/user-attachments/assets/d1886ad2-d6d6-4ff8-ad11-106628a8366a" />
+区域指的是防火墙的物理接口所连接的网段。 这里的PC4 Ping PC1, 虽然是同区域，但是其实是trust Ping Local, 所以需要在防火墙上配置安全策略或者在接口视图下执行（service-manage ping permit）
+
+
 ## 防火墙基本概念：安全策略
 安全策略是控制防火墙对流量转发以及对流量进行内容安全一体化检测的策略。
 当防火墙收到流量后，对流量的属性（五元组、用户、时间段等）进行识别，然后与安全策略的条件进行匹配。如果条件匹配，则此流量被执行对应的动作。
