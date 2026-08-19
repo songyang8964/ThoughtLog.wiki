@@ -98,6 +98,43 @@
 | 受信区域（trust） | 较高安全级别区域，优先级为85。 |
 | 本地区域（local） | Local区域定义的是设备本身，例如设备的接口。Local区域是最高安全级别区域，优先级为100。 |
 
+## 出口安全区（Egress Security Zone）
+
+**定位**：内网与外部不可信网络（Internet/运营商WAN）之间唯一受控边界，功能上对应默认区域模型里的 Untrust 语义（priority 5，最低可信）。
+
+**核心组件**：边界路由器 + 边界防火墙，视规模叠加抗DDoS清洗设备、WAF。
+
+**关键功能**：
+- NAT（内网出方向 Source NAT/PAT；对外发布 Server-map）
+- 边界路由（与ISP建BGP、默认路由下发、多出口选路）
+- 安全检测（IPS/AV/URL过滤/应用识别、威胁情报联动）
+- VPN终结（Site-to-Site IPSec、SSL VPN远程接入）
+- 出方向管理（QoS、上网行为管理）
+
+**策略方向**：默认拒绝外部主动发起连接；内网主动发起、状态表建立后放行返程流量；对外发布的服务经DMZ二次隔离，不直通内网主机。
+
+---
+
+## 安全管理区（Security Management Zone）
+
+**定位**：网络/安全设备**管理面**的独立承载区，与业务数据面隔离
+**典型承载系统**：
+- NMS（iMaster NCE / eSight）
+- AAA（RADIUS/TACACS+，设备管理员认证）
+- 堡垒机/跳板机（PAM，运维唯一登录入口）
+- 日志审计（LogAuditor / SIEM）
+- 监控（SNMP Trap采集、Zabbix/Prometheus）
+- NTP、配置备份服务器
+
+**访问方向（非对称，这是设计核心）**：
+- 生产 → 管理区：仅放行上报类协议（syslog、SNMP Trap、NTP同步）
+- 管理区 → 生产：仅允许经堡垒机发起管理会话（SSH/NETCONF/HTTPS），全程审计留痕
+- 管理区不直连Internet，特征库升级等走受控代理
+
+**华为防火墙实现**：不属于默认四区域（Local/Trust/DMZ/Untrust），需自定义安全域，单独设置priority，配合域间安全策略实现上述非对称访问控制。
+
+---
+
 ## 区域间（Interzone）示例
 
 流量的源、目的地址决定了互访的区域。本例1中PC访问防火墙的接口的流量实际上是从trust zone到达local  
