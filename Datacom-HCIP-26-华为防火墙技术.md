@@ -164,18 +164,18 @@ security-policy
 
 ### 基础五元组类
 
-源/目的IP地址（source-address / destination-address，可以是单IP、网段、地址组）
-源/目的zone（source-zone / destination-zone）
-service（协议+目的端口，可以是内置对象、自定义对象、协议直接指定）
-source-port（源端口，单独字段，一般any, 因为客户端发起连接用的是随机临时端口，没法提前指定）
+- 源/目的IP地址（source-address / destination-address，可以是单IP、网段、地址组）
+- 源/目的zone（source-zone / destination-zone）
+- service（协议+目的端口，可以是内置对象、自定义对象、协议直接指定）
+- source-port（源端口，单独字段，一般any, 因为客户端发起连接用的是随机临时端口，没法提前指定）
 
 ### NGFW特有的维度（老式ACL/包过滤防火墙没有，这是华为USG6000之后统一security-policy框架加的）
 
-用户/用户组（对接AD/LDAP，基于身份而不是IP做管控，一个IP换了使用者也能区分）
-应用（APP识别，基于DPI，能区分同样走443端口的到底是网页浏览还是某个具体App的流量）
-时间段（time-range，比如只允许上班时间访问某服务）
-URL分类（按网站类别放行/阻断，比如禁止访问社交类网站）
-地区（region，基于源/目的IP所属的地理位置/国家）
+- 用户/用户组（对接AD/LDAP，基于身份而不是IP做管控，一个IP换了使用者也能区分）
+- 应用（APP识别，基于DPI，能区分同样走443端口的到底是网页浏览还是某个具体App的流量）
+- 时间段（time-range，比如只允许上班时间访问某服务）
+- URL分类（按网站类别放行/阻断，比如禁止访问社交类网站）
+- 地区（region，基于源/目的IP所属的地理位置/国家）
 
 一条规则可以同时叠加这些条件，全部满足才算命中。这也是为什么"安全策略"这个说法比"ACL"更宽泛——ACL严格来说只覆盖前面那组基础五元组，后面这些是华为在NGFW上叠加的应用层/身份层能力
 
