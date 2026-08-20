@@ -4,6 +4,22 @@
 
 ### Networking
 - [[计算机网络通讯的【系统性】扫盲——从“基本概念”到“OSI 模型”]]
+- [[Datacom-HCIA-01 数据通信网络基础]]
+- [[Datecom-HCIA-02 OSI和TCP参考模型]]
+- [[Datacom-HCIA-03 常用协议 ARP TCP UDP ICMP]]
+- [[Datecom-HCIA-04 网络层协议及IP编址]]
+- [[Datacom-HCIA-05 华为VRP基础配置]]
+- [[Datecom-HCIA-06 IP路由基础]]
+- [[Datacom-HCIA-07 OSPF基础]]
+- [[Datacom-HCIA-08 以太网交换基础]]
+- [[Datacom-HCIA-09 VLAN原理与配置]]
+- [[Datacom-HCIA-10 生成树]]
+- [[Datacom-HCIA-11 实现VLAN间通信]]
+- [[Datacom-HCIA-12 ACL原理与配置]]
+- [[Datacom-HCIA-13 网络地址转换]]
+- [[Datacom-HCIA-14 网络服务与应用]]
+- [[Datacom-HCIA-15 AAA原理与配置]]
+- [[Datacom-HCIA-16 广域网技术]]
 - [[ACL与IP Prefix List对比]]
 - [[路由表与转发表：选路机制、生成流程与硬件联动]]
 - [[路由策略与路由控制]]
@@ -66,4 +82,4 @@
 
 - [[How to fix your entire life in 1 day]]
 
-
+<!-- article-mover:start -->
