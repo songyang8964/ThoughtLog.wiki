@@ -1,5 +1,3 @@
-# Datacom-HCIA-13 网络地址转换
-
 目录
 
 - [NAT概述](#nat概述)
