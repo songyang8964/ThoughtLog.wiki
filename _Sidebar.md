@@ -73,7 +73,7 @@
 
 ### History
 
-- [[Rupert_Lowe_JoeRogan_访谈.md]]
+- [[Joe Rogan访谈Rupert Lowe.md]]
 
 ### Books
 
