@@ -60,6 +60,7 @@ AAA可以用多种协议来实现，最常用的是RADIUS协议。
 
 ![](assets/datacom-hcia-15/image-006-4009ecbca2.png)
 
+
 ## AAA常见应用场景
 
 ### 通过RADIUS提供上网用户的AAA
@@ -150,3 +151,32 @@ AAA中，每个域都会与相应的认证授权和计费方案相关联，当�
  User offline time: 2019/12/28 18:00:04
  User offline reason: user request to offline
 ```
+
+# AAA与NAS 学习梳理
+
+## 1. NAS是什么
+
+**定义**：Network Access Server，网络接入服务器，位于用户终端与核心网络之间，负责接入控制。
+
+**职责**：
+- 接收用户接入请求（拨号、802.1X、Web认证等）
+- 作为AAA协议的客户端，转发认证信息给AAA服务器
+- 根据AAA服务器返回结果，放行/拒绝，下发VLAN、ACL等授权策略
+- 采集计费信息，发送给计费服务器
+
+**常见形态**：BRAS、无线控制器（AC）、802.1X交换机/AP、VPN网关
+
+---
+
+## 2. NAS vs AAA服务器
+
+| | NAS | AAA服务器 |
+|---|---|---|
+| 角色 | AAA协议客户端 | AAA协议服务端 |
+| 职责 | 接入控制执行者 | 认证/授权/计费决策者 |
+| 是否做认证判断 | 不做，只转发 | 做，真正的"大脑" |
+| 典型设备 | 交换机、AC、BRAS、VPN网关 | RADIUS Server、TACACS+ Server |
+
+**类比**：NAS = 门卫（不认识你，但转交证件信息）；AAA服务器 = 后台核验系统（查库、决定放不放行）。
+
+**通信协议**：RADIUS（UDP 1812/1813）或TACACS+（TCP 49）
