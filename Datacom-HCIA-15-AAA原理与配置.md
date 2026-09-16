@@ -14,7 +14,7 @@
     - [对管理用户进行本地认证和授权](#对管理用户进行本地认证和授权)
 - [AAA配置实现](#aaa配置实现)
   - [AAA配置案例](#aaa配置案例)
-- [AAA与NAS 学习梳理](#AAA与NAS 学习梳理)
+- [AAA与NAS学习梳理](#AAA与NAS学习梳理)
 
 对于任何网络，用户管理都是最基本的安全管理要求之一。  
 AAA（Authentication, Authorization, and Accounting）是一种管理框架，它提供了授权部分用户访问指定资源和记录这些用户操作行为的安全机制。因其具有良好的可扩展性，并且容易实现用户信息的集中管理而被广泛使用。AAA可以通过多种协议来实现，在实际应用中，最常使用RADIUS （Remote Authentication Dial-In User Service）协议。
@@ -153,7 +153,7 @@ AAA中，每个域都会与相应的认证授权和计费方案相关联，当�
  User offline reason: user request to offline
 ```
 
-# AAA与NAS 学习梳理
+# AAA与NAS学习梳理
 
 ## 1. NAS是什么
 
