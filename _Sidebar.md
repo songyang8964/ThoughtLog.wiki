@@ -39,6 +39,9 @@
 - [[Datacom-HCIP-14 BGP基础]]
 - [[Datacom-HCIP-15 BGP路由反射器]]
 - [[Datacom-HCIP-16 BGP路由属性和选路]]
+- [[Datacom-HCIP-17 MPLS原理与配置]]
+- [[Datacom-HCIP-18 MPLS LDP原理与配置]]
+- [[Datacom-HCIP-22 IP组播基础]]
 - [[Datacom-HCIP-23 IGMP原理与配置]]
 - [[Datacom-HCIP-25 IPv6概述]]
 - [[Datacom-HCIP-26 华为防火墙技术]]
@@ -85,3 +88,8 @@
 - [[How to fix your entire life in 1 day]]
 
 <!-- article-mover:start -->
+## Imported Articles / 导入文章
+- [[Datacom-HCIP-17 MPLS原理与配置]]
+- [[Datacom-HCIP-18 MPLS LDP原理与配置]]
+- [[Datacom-HCIP-22 IP组播基础]]
+<!-- article-mover:end -->
