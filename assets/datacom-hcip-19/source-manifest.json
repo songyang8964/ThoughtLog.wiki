@@ -1,0 +1,412 @@
+{
+  "source_pdf": "HCIP-Datacom-Advanced Routing & Switching Technology V1.0 培训教材.pdf",
+  "source_sha256": "8a43b2ba3d0d6228757c4caa85ce655e275da2284574c825affa6a7e71d8517d",
+  "method": "PyMuPDF page-region rendering; original PDF content only; no redrawing or overlays",
+  "images": [
+    {
+      "file": "image-001-p450-architecture.png",
+      "pdf_page": 450,
+      "clip_points": [
+        70.0,
+        164.0,
+        490.0,
+        279.0
+      ],
+      "pixels": [
+        1401,
+        384
+      ],
+      "sha256": "afb2957a4f9cfcdc3bfb5258f8f4d97609cc55f9762b5c118f7a8c114838c5f3"
+    },
+    {
+      "file": "image-002-p451-technology.png",
+      "pdf_page": 451,
+      "clip_points": [
+        70.0,
+        169.0,
+        490.0,
+        279.0
+      ],
+      "pixels": [
+        1401,
+        367
+      ],
+      "sha256": "055d08982356a03dde730d4b2a514e8d675e1c38feec28d976e48c59e5393eee"
+    },
+    {
+      "file": "image-003-p453-intranet.png",
+      "pdf_page": 453,
+      "clip_points": [
+        70.0,
+        175.0,
+        490.0,
+        282.0
+      ],
+      "pixels": [
+        1401,
+        357
+      ],
+      "sha256": "c047a90bbd8b67bd8e7c8b328215c5c9c63a9323263c3e89152bb8e061992057"
+    },
+    {
+      "file": "image-004-p458-vrf.png",
+      "pdf_page": 458,
+      "clip_points": [
+        70.0,
+        128.0,
+        490.0,
+        279.0
+      ],
+      "pixels": [
+        1401,
+        504
+      ],
+      "sha256": "691fd71291dd2055a74159072e7c3b5845030e48e6ff34a8cbeeec41aa4dc4b7"
+    },
+    {
+      "file": "image-005-p459-rd.png",
+      "pdf_page": 459,
+      "clip_points": [
+        70.0,
+        165.0,
+        490.0,
+        273.0
+      ],
+      "pixels": [
+        1401,
+        360
+      ],
+      "sha256": "8591469395e7c5a4ef9a573fe5e3fa1299558f0a47ce873763d3d8786906468b"
+    },
+    {
+      "file": "image-006-p460-vpnv4.png",
+      "pdf_page": 460,
+      "clip_points": [
+        70.0,
+        142.0,
+        490.0,
+        279.0
+      ],
+      "pixels": [
+        1401,
+        457
+      ],
+      "sha256": "20c5b078df4420304db61cc738b73841664c718aa81bf68f307b3aff8c4e14f6"
+    },
+    {
+      "file": "image-007-p465-rt.png",
+      "pdf_page": 465,
+      "clip_points": [
+        70.0,
+        168.0,
+        490.0,
+        279.0
+      ],
+      "pixels": [
+        1401,
+        370
+      ],
+      "sha256": "9f1548503d446db3a965849c149afbd459f00aef73cafa10029e0fc22a76b8e7"
+    },
+    {
+      "file": "image-008-p466-bgp-update.png",
+      "pdf_page": 466,
+      "clip_points": [
+        70.0,
+        93.0,
+        490.0,
+        275.0
+      ],
+      "pixels": [
+        1401,
+        607
+      ],
+      "sha256": "acf6155acc45f59fd62d5e09da224e67ea5a6e7f583e74f6b1365f365d400ea0"
+    },
+    {
+      "file": "image-009-p469-two-labels.png",
+      "pdf_page": 469,
+      "clip_points": [
+        70.0,
+        99.0,
+        490.0,
+        279.0
+      ],
+      "pixels": [
+        1401,
+        600
+      ],
+      "sha256": "3364f2b4aeba49ba8c1d9e6a0257525a1e75e5fb01436c931e4655a620af8957"
+    },
+    {
+      "file": "image-010-p470-route-recursion.png",
+      "pdf_page": 470,
+      "clip_points": [
+        70.0,
+        156.0,
+        490.0,
+        279.0
+      ],
+      "pixels": [
+        1401,
+        410
+      ],
+      "sha256": "131db6409ed485adcb69a1bc4a9f3e734ee40158a54c83ba6954f719126de491"
+    },
+    {
+      "file": "image-011-p471-route-process.png",
+      "pdf_page": 471,
+      "clip_points": [
+        70.0,
+        94.0,
+        490.0,
+        280.0
+      ],
+      "pixels": [
+        1401,
+        621
+      ],
+      "sha256": "1f031f870f9d9ff58b699dfc9257b73bf2ee2601584b08e8cdcbbb63fbed554f"
+    },
+    {
+      "file": "image-012-p474-forward-ce.png",
+      "pdf_page": 474,
+      "clip_points": [
+        70.0,
+        146.0,
+        490.0,
+        277.0
+      ],
+      "pixels": [
+        1401,
+        438
+      ],
+      "sha256": "f16504d32fb3044b57dee5884c98207301c0572dec734626cc9ed1e47847d52c"
+    },
+    {
+      "file": "image-013-p475-forward-ingress.png",
+      "pdf_page": 475,
+      "clip_points": [
+        70.0,
+        145.0,
+        490.0,
+        277.0
+      ],
+      "pixels": [
+        1401,
+        441
+      ],
+      "sha256": "3acb5e6b298f82c1810a7afec906f17c968263f7458fed78f9c176bd7cd37528"
+    },
+    {
+      "file": "image-014-p476-forward-p.png",
+      "pdf_page": 476,
+      "clip_points": [
+        70.0,
+        157.0,
+        490.0,
+        277.0
+      ],
+      "pixels": [
+        1401,
+        401
+      ],
+      "sha256": "bd16901b29828e978cce6dcb97d05e23f244f790a70d03553f4a4e30e7c3b9a4"
+    },
+    {
+      "file": "image-015-p477-forward-egress.png",
+      "pdf_page": 477,
+      "clip_points": [
+        70.0,
+        138.0,
+        490.0,
+        277.0
+      ],
+      "pixels": [
+        1401,
+        464
+      ],
+      "sha256": "14c7e3a959eadc677af8bb61de7fab75a9a0f1ef02c3d179f0320b4f59c2733f"
+    },
+    {
+      "file": "image-016-p478-forward-destination.png",
+      "pdf_page": 478,
+      "clip_points": [
+        70.0,
+        146.0,
+        490.0,
+        277.0
+      ],
+      "pixels": [
+        1401,
+        438
+      ],
+      "sha256": "69f8e26a3a032cb8d4aec0530710710561060a2510b30987f0020d9b51f85e05"
+    },
+    {
+      "file": "image-017-p484-lab-topology.png",
+      "pdf_page": 484,
+      "clip_points": [
+        70.0,
+        150.0,
+        490.0,
+        276.0
+      ],
+      "pixels": [
+        1401,
+        420
+      ],
+      "sha256": "0f4d2ee6f41f90fc6873305bfb95ceccc2097718c387ddfca1d1065ca96e4709"
+    },
+    {
+      "file": "image-018-p486-lab-plan.png",
+      "pdf_page": 486,
+      "clip_points": [
+        70.0,
+        132.0,
+        490.0,
+        233.0
+      ],
+      "pixels": [
+        1401,
+        337
+      ],
+      "sha256": "4ce3f5ea810587df86100a5390e49a41e247bb61d0f6b76f1980ea5a2894a36f"
+    },
+    {
+      "file": "image-019-p487-config-igp-ldp.png",
+      "pdf_page": 487,
+      "clip_points": [
+        70.0,
+        102.0,
+        490.0,
+        251.0
+      ],
+      "pixels": [
+        1401,
+        497
+      ],
+      "sha256": "e97b9002396f277a9741bd2059b99d6617f2872261091c719ec829dd0ccddb89"
+    },
+    {
+      "file": "image-020-p488-config-mp-bgp.png",
+      "pdf_page": 488,
+      "clip_points": [
+        70.0,
+        102.0,
+        490.0,
+        177.0
+      ],
+      "pixels": [
+        1401,
+        250
+      ],
+      "sha256": "61f499e425db6a13be83e95a5ff86d780d0c36f2a5e2319ceaf30870b590625d"
+    },
+    {
+      "file": "image-021-p489-verify-backbone.png",
+      "pdf_page": 489,
+      "clip_points": [
+        70.0,
+        101.0,
+        490.0,
+        265.0
+      ],
+      "pixels": [
+        1401,
+        548
+      ],
+      "sha256": "24453378dd8dabe1540f41a3ceb13c17b032934e63d218a6f83acc6d81fd42b8"
+    },
+    {
+      "file": "image-022-p490-config-vrf.png",
+      "pdf_page": 490,
+      "clip_points": [
+        70.0,
+        98.0,
+        490.0,
+        243.0
+      ],
+      "pixels": [
+        1401,
+        484
+      ],
+      "sha256": "ca292e1cde743df439e444e55ef2166dcb8e978a0b0d77c7af0ab11b3d5e3299"
+    },
+    {
+      "file": "image-023-p491-config-binding.png",
+      "pdf_page": 491,
+      "clip_points": [
+        70.0,
+        102.0,
+        490.0,
+        202.0
+      ],
+      "pixels": [
+        1401,
+        334
+      ],
+      "sha256": "cdfea8fa8aafc7b85f505554acd2921f9c3ad3b20007e0035917c096814f825b"
+    },
+    {
+      "file": "image-024-p492-config-routing.png",
+      "pdf_page": 492,
+      "clip_points": [
+        70.0,
+        100.0,
+        490.0,
+        237.0
+      ],
+      "pixels": [
+        1401,
+        457
+      ],
+      "sha256": "93c628e125341ae6c10cbaa31db8d97bceda07a711c4eb00d09e44aee96e36f6"
+    },
+    {
+      "file": "image-025-p493-verify-vpnx.png",
+      "pdf_page": 493,
+      "clip_points": [
+        70.0,
+        101.0,
+        490.0,
+        275.0
+      ],
+      "pixels": [
+        1401,
+        581
+      ],
+      "sha256": "8e4189eb719b6579187198530d7ce082803880fac639b174d520d40eb62f552a"
+    },
+    {
+      "file": "image-026-p494-verify-vpny.png",
+      "pdf_page": 494,
+      "clip_points": [
+        70.0,
+        101.0,
+        490.0,
+        258.0
+      ],
+      "pixels": [
+        1401,
+        524
+      ],
+      "sha256": "0860f34d491959c4cc6a25c2e4970b9191ea00dee380c9cc07b56c13c6cf8bc3"
+    },
+    {
+      "file": "image-027-p495-verify-labels-capture.png",
+      "pdf_page": 495,
+      "clip_points": [
+        70.0,
+        101.0,
+        490.0,
+        279.0
+      ],
+      "pixels": [
+        1401,
+        594
+      ],
+      "sha256": "0ed96c66be05cfef4c0860fb69017cf34d77bfc867f5bbda8dadde799c44a771"
+    }
+  ]
+}
