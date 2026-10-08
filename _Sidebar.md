@@ -41,6 +41,7 @@
 - [[Datacom-HCIP-16 BGP路由属性和选路]]
 - [[Datacom-HCIP-17 MPLS原理与配置]]
 - [[Datacom-HCIP-18 MPLS LDP原理与配置]]
+- [[Datacom-HCIP-19 MPLS VPN原理与配置]]
 - [[Datacom-HCIP-22 IP组播基础]]
 - [[Datacom-HCIP-23 IGMP原理与配置]]
 - [[Datacom-HCIP-25 IPv6概述]]
