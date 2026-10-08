@@ -62,7 +62,7 @@ MPLS VPN网络有三类设备：CE、PE和P。它们的区别首先在于设备�
 - PE（Provider Edge，运营商边缘设备）：直接连接CE，负责保存客户路由、区分VPN、交换VPN路由，以及为进出骨干网的客户报文处理标签。
 - P（Provider，运营商骨干设备）：位于骨干网内部，不直接连接CE。它维护骨干网路由和公网标签信息，不需要维护客户VPN路由。
 
-![MPLS VPN中的CE、PE、P与站点](assets/datacom-hcip-19/image-001-p450-architecture.png)
+![MPLS VPN中的CE、PE、P与站点](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-001-p450-architecture.png)
 
 公司A与公司B的站点连接到PE，内部多个P设备提供公共运输网络。一个PE可以接入多个客户，客户隔离需要在PE上完成。
 
@@ -92,7 +92,7 @@ IGP（Interior Gateway Protocol，内部网关协议）是同一自治系统内�
 
 BGP（Border Gateway Protocol，边界网关协议）用于在对等体之间交换路由，可以按策略组织路由传播；本文稍后说明其多协议扩展MP-BGP。VRF则在下一章结合地址重叠问题展开。
 
-![MPLS VPN各项技术的分工](assets/datacom-hcip-19/image-002-p451-technology.png)
+![MPLS VPN各项技术的分工](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-002-p451-technology.png)
 
 左侧CE使用普通路由机制连接PE；PE内部的独立路由环境管理不同客户；上方MP-BGP连接两端PE，底层LDP隧道负责跨越骨干网。图中“隧道”指客户报文通过标签路径穿越公共网络的运输通道。
 
@@ -106,7 +106,7 @@ BGP（Border Gateway Protocol，边界网关协议）用于在对等体之间交
 - Extranet：把某个VPN的部分站点资源提供给其他VPN访问，适合共享服务场景。
 - Hub&Spoke：设置中心站点Hub和分支站点Spoke，让分支之间的访问经过中心站点，以便集中控制。
 
-![两个客户各自互联的Intranet模型](assets/datacom-hcip-19/image-003-p453-intranet.png)
+![两个客户各自互联的Intranet模型](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-003-p453-intranet.png)
 
 本文采用这个Intranet模型：用户X的站点A、B分别通过CE1、CE3接入；用户Y的站点C、D分别通过CE2、CE4接入。X的站点相互可达，Y的站点相互可达，X与Y之间隔离。
 
@@ -132,7 +132,7 @@ VRF（Virtual Routing and Forwarding，虚拟路由转发）又称VPN实例。�
 
 PE1为用户X创建VPNX，为用户Y创建VPNY。CE1学来的`192.168.1.0/24`进入VPNX，CE2学来的同一前缀进入VPNY。前缀相同，但它们属于不同的查表环境，因此可以同时存在。
 
-![VPN实例与公网路由表独立保存路由](assets/datacom-hcip-19/image-004-p458-vrf.png)
+![VPN实例与公网路由表独立保存路由](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-004-p458-vrf.png)
 
 两张VPN路由表分别保存相同目的网段，并指向各自客户接口；公网路由表用于骨干网络。图中的接口号属于原理示意，后面配置实验的接入接口以实验数据规划为准。
 
@@ -150,7 +150,7 @@ VRF的名称只是PE本地配置。PE1上的“VPNX”不能单凭名字就告�
 
 RD（Route Distinguisher，路由标识符）解决的是路由前缀重叠问题。PE在IPv4前缀前加上一个8字节的RD，形成可以区分不同地址空间的VPN-IPv4路由。
 
-![RD的字段与常见表示方法](assets/datacom-hcip-19/image-005-p459-rd.png)
+![RD的字段与常见表示方法](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-005-p459-rd.png)
 
 RD包含类型字段、管理者字段与自定义编号字段。常见写法有两种：
 
@@ -170,7 +170,7 @@ VPNv4（VPN-IPv4）地址由8字节RD和4字节IPv4地址组成，共12字节，
 | 用户X | 192.168.1.0/24 | 100:1 | 100:1:192.168.1.0/24 |
 | 用户Y | 192.168.1.0/24 | 200:1 | 200:1:192.168.1.0/24 |
 
-![使用不同RD区分相同IPv4前缀](assets/datacom-hcip-19/image-006-p460-vpnv4.png)
+![使用不同RD区分相同IPv4前缀](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-006-p460-vpnv4.png)
 
 PE之间传递的是两条可区分的VPNv4路由，而客户侧仍使用原来的IPv4地址。
 
@@ -197,7 +197,7 @@ NLRI（Network Layer Reachability Information，网络层可达信息）描述�
 
 AFI（Address Family Identifier，地址族标识）与SAFI（Subsequent Address Family Identifier，子地址族标识）共同标识路由类型。图中的VPNv4报文使用AFI=1、SAFI=128，表示携带MPLS标签的VPN-IPv4单播路由。
 
-![VPNv4路由的BGP Update抓包字段](assets/datacom-hcip-19/image-008-p466-bgp-update.png)
+![VPNv4路由的BGP Update抓包字段](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-008-p466-bgp-update.png)
 
 按图中标注检查三类信息：
 
@@ -222,7 +222,7 @@ RT（Route Target，路由目标），也称VPN Target，是随VPNv4路由传播
 
 接收PE检查收到路由携带的Export RT。当它与本地某个VPN实例的Import RT匹配时，该路由就可以进入该实例的后续处理。真正的判断条件是“收到的RT与本地Import RT有匹配”，无需两端所有RT值整组相等。
 
-![通过RT将远端路由导入对应VPN实例](assets/datacom-hcip-19/image-007-p465-rt.png)
+![通过RT将远端路由导入对应VPN实例](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-007-p465-rt.png)
 
 原理案例让X路由携带RT `100:1`，Y路由携带RT `200:1`，PE2分别导入X、Y实例。图中CE3旁的“用户X站点A”为原图标注，按前后拓扑应理解为用户X站点B。
 
@@ -249,7 +249,7 @@ RD和RT在传播路由时使用，客户CE最终学习到的仍是普通IPv4路�
 
 MPLS VPN通常使用双层标签，同时携带“送到哪台PE”与“到了PE以后怎样交付”这两类信息。
 
-![公网标签与私网标签的职责](assets/datacom-hcip-19/image-009-p469-two-labels.png)
+![公网标签与私网标签的职责](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-009-p469-two-labels.png)
 
 外层标签位于标签栈顶，靠近二层头部；内层标签靠近IP头部。标签栈是有序的多个标签头部，当前MPLS节点首先处理栈顶标签。
 
@@ -286,7 +286,7 @@ PE2接收到VPNv4路由，并不表示路由已经具备转发条件。接收端
 
 隧道迭代，是根据VPN路由的下一跳查找可以承载其流量的公网隧道。这里的“迭代”表示一次查找还不能直接得到业务出链路，需要继续解析下一跳：客户前缀指向远端PE，远端PE地址再关联到对应LSP。
 
-![VPN路由下一跳与公网LSP的关联](assets/datacom-hcip-19/image-010-p470-route-recursion.png)
+![VPN路由下一跳与公网LSP的关联](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-010-p470-route-recursion.png)
 
 PE2收到的路由包含：
 
@@ -303,7 +303,7 @@ Loopback是逻辑接口，通常用作稳定的设备地址。这里PE1使用`1.
 
 ## MPLS VPN路由交互全过程
 
-![CE到远端CE的完整路由传播过程](assets/datacom-hcip-19/image-011-p471-route-process.png)
+![CE到远端CE的完整路由传播过程](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-011-p471-route-process.png)
 
 以用户X站点A的路由传播到站点B为例，完整过程如下：
 
@@ -324,7 +324,7 @@ Loopback是逻辑接口，通常用作稳定的设备地址。这里PE1使用`1.
 
 ## CE发送普通IP报文
 
-![CE3按照IPv4路由把报文交给PE2](assets/datacom-hcip-19/image-012-p474-forward-ce.png)
+![CE3按照IPv4路由把报文交给PE2](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-012-p474-forward-ce.png)
 
 CE3已经学习到去往`192.168.1.0/24`的路由，按照普通IP转发规则把报文发送给PE2。
 
@@ -332,7 +332,7 @@ CE3没有添加RD、RT或MPLS标签。它只需知道目的网络的下一跳是
 
 ## 入口PE压入双层标签
 
-![PE2根据入接口查找VPN实例并压入标签](assets/datacom-hcip-19/image-013-p475-forward-ingress.png)
+![PE2根据入接口查找VPN实例并压入标签](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-013-p475-forward-ingress.png)
 
 对这份从站点B进入骨干网的业务，PE2是入口PE，按以下顺序处理：
 
@@ -346,7 +346,7 @@ CE3没有添加RD、RT或MPLS标签。它只需知道目的网络的下一跳是
 
 ## P设备处理外层标签
 
-![P设备在骨干网中处理公网标签](assets/datacom-hcip-19/image-014-p476-forward-p.png)
+![P设备在骨干网中处理公网标签](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-014-p476-forward-p.png)
 
 P设备读取栈顶外层标签，根据本地标签转发表找到下一跳和标签操作。普通中转节点执行Swap，把O-L1替换成下一跳要求的O-L2。
 
@@ -356,7 +356,7 @@ P设备读取栈顶外层标签，根据本地标签转发表找到下一跳和�
 
 ## 出口PE处理私网标签
 
-![PE1处理标签后将普通IPv4报文交给CE1](assets/datacom-hcip-19/image-015-p477-forward-egress.png)
+![PE1处理标签后将普通IPv4报文交给CE1](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-015-p477-forward-egress.png)
 
 按本原理图的“两层标签到达出口”流程，PE1先移除公网标签，再处理私网标签。
 
@@ -366,7 +366,7 @@ PE1不会因为X与Y拥有相同网段就随意选择其中一个CE。私网标�
 
 ## 远端CE完成IP转发
 
-![CE1接收IPv4报文并继续向站点内部转发](assets/datacom-hcip-19/image-016-p478-forward-destination.png)
+![CE1接收IPv4报文并继续向站点内部转发](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-016-p478-forward-destination.png)
 
 CE1收到不带MPLS标签的IPv4报文，再按自己的普通IP路由表转发到站点A的目的设备。
 
@@ -394,7 +394,7 @@ PHP（Penultimate Hop Popping，次末跳弹出）让倒数第二跳提前弹出
 
 ### 实验拓扑
 
-![MPLS VPN配置实验的接口地址与AS规划](assets/datacom-hcip-19/image-017-p484-lab-topology.png)
+![MPLS VPN配置实验的接口地址与AS规划](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-017-p484-lab-topology.png)
 
 原理部分主要用同一目的前缀解释地址重叠，配置实验进一步明确了两端站点：左端使用`192.168.1.0/24`，右端使用`192.168.2.0/24`；X与Y仍可以重复使用这些地址。
 
@@ -415,7 +415,7 @@ PHP（Penultimate Hop Popping，次末跳弹出）让倒数第二跳提前弹出
 
 ### VPN参数规划
 
-![RD、Import RT、Export RT及接口规划](assets/datacom-hcip-19/image-018-p486-lab-plan.png)
+![RD、Import RT、Export RT及接口规划](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-018-p486-lab-plan.png)
 
 各实例的参数如下：
 
@@ -514,7 +514,7 @@ P与PE2配置如下，命令块从系统视图开始：
 [PE2-GigabitEthernet0/0/0]mpls ldp
 ```
 
-![PE1的OSPF与MPLS LDP配置](assets/datacom-hcip-19/image-019-p487-config-igp-ldp.png)
+![PE1的OSPF与MPLS LDP配置](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-019-p487-config-igp-ldp.png)
 
 上半部分提供骨干IP可达性，下半部分建立标签运输能力，两者是先后依赖的关系。
 
@@ -550,7 +550,7 @@ PE2配置如下：
 [PE2-bgp-af-vpnv4]peer 1.1.1.1 enable
 ```
 
-![PE1的VPNv4对等体配置](assets/datacom-hcip-19/image-020-p488-config-mp-bgp.png)
+![PE1的VPNv4对等体配置](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-020-p488-config-mp-bgp.png)
 
 VPNv4路由过滤命令如下：
 
@@ -570,7 +570,7 @@ VPNv4路由过滤命令如下：
 [PE1]display bgp vpnv4 all peer
 ```
 
-![公网LSP和MP-BGP邻居状态](assets/datacom-hcip-19/image-021-p489-verify-backbone.png)
+![公网LSP和MP-BGP邻居状态](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-021-p489-verify-backbone.png)
 
 PE1到`3.3.3.3/32`的LSP出标签为`1025`，PE2到`1.1.1.1/32`的LSP出标签为`1024`。表中FEC表示运输目的，In/Out Label表示入标签与出标签，In/Out IF表示入接口与出接口；`NULL`表示该位置没有相应标签。
 
@@ -624,7 +624,7 @@ PE1的实例配置如下：
 [PE1-vpn-instance-VPNY]quit
 ```
 
-![PE1的VPN实例配置](assets/datacom-hcip-19/image-022-p490-config-vrf.png)
+![PE1的VPN实例配置](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-022-p490-config-vrf.png)
 
 图中在实例视图执行RD命令后，提示符进入IPv4地址族。支持独立地址族视图的设备可以先执行`ipv4-family`，再配置RD和RT。操作时应辨认当前视图，提示符用于显示所在视图，无需作为命令输入。
 
@@ -660,7 +660,7 @@ PE2按数据规划配置如下：
 [PE1-GigabitEthernet0/0/2]ip address 192.168.100.2 24
 ```
 
-![接口绑定VPN实例及地址配置](assets/datacom-hcip-19/image-023-p491-config-binding.png)
+![接口绑定VPN实例及地址配置](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-023-p491-config-binding.png)
 
 `ip binding vpn-instance`改变接口所属的路由环境。绑定或取消绑定会清除接口的IP地址、三层特性与IP相关路由协议配置，因此顺序是先绑定，再配置地址及相关路由功能。
 
@@ -763,7 +763,7 @@ PE1在VPNY的BGP实例地址族配置客户对等体：
 [PE1-bgp-VPNY]peer 192.168.100.1 as-number 100
 ```
 
-![客户OSPF双向引入与客户EBGP配置](assets/datacom-hcip-19/image-024-p492-config-routing.png)
+![客户OSPF双向引入与客户EBGP配置](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-024-p492-config-routing.png)
 
 左半图是VPNX的OSPF接入，右半图是VPNY的EBGP接入。
 
@@ -798,7 +798,7 @@ PE2在VPNY地址族配置CE4为对等体，对端地址为`192.168.200.1`、AS�
 
 ### VPNX的验证结果
 
-![VPNX两端CE的路由表](assets/datacom-hcip-19/image-025-p493-verify-vpnx.png)
+![VPNX两端CE的路由表](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-025-p493-verify-vpnx.png)
 
 重点关注：
 
@@ -813,7 +813,7 @@ PE2在VPNY地址族配置CE4为对等体，对端地址为`192.168.200.1`、AS�
 
 ### VPNY的验证结果
 
-![VPNY两端CE的路由表](assets/datacom-hcip-19/image-026-p494-verify-vpny.png)
+![VPNY两端CE的路由表](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-026-p494-verify-vpny.png)
 
 CE2收到`192.168.2.0/24`的EBGP路由，下一跳为PE1的`192.168.100.2`，说明用户Y的远端站点路由已经返回客户侧。
 
@@ -830,7 +830,7 @@ CE2收到`192.168.2.0/24`的EBGP路由，下一跳为PE1的`192.168.100.2`，说
 [PE2]display mpls lsp
 ```
 
-![PE2的VPN路由、公网LSP和双层标签抓包](assets/datacom-hcip-19/image-027-p495-verify-labels-capture.png)
+![PE2的VPN路由、公网LSP和双层标签抓包](https://raw.githubusercontent.com/wiki/songyang8964/ThoughtLog/assets/datacom-hcip-19/image-027-p495-verify-labels-capture.png)
 
 左侧VPN路由输出中：
 
