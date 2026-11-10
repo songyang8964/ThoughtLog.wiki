@@ -140,7 +140,17 @@ zone；本例2中PC访问Internet的流量实际上是从trust zone到达untrust
 
 <img width="480" height="350" alt="image" src="https://github.com/user-attachments/assets/d1886ad2-d6d6-4ff8-ad11-106628a8366a" />
 
-区域指的是防火墙的物理接口所连接的网段。 这里的PC4 Ping PC1, 虽然是同区域，但是其实是trust Ping Local, 所以需要在防火墙上配置安全策略或者在接口视图下执行（service-manage ping permit）
+「安全区域是绑定在防火墙接口上的安全边界。这里的 PC4 Ping PC1 属于同区域互访（Trust 到 Trust）。由于华为防火墙缺省安全策略是全局阻断（包括同区域内部转发流量），因此必须在防火墙上配置安全策略，放行源区域 Trust 到目的区域 Trust 的流量：
+```
+security-policy
+ rule name trust_to_trust
+  source-zone trust
+  destination-zone trust
+  action permit
+```
+(注：service-manage ping permit 仅针对防火墙自身接口 IP 生效，对 PC 之间的转发流量无效。)」
+
+「如果这里的 PC4 是 Ping 防火墙本身的接口 IP（即 PC4 的网关），此时流量属于 Trust 到 Local。防火墙默认不会响应管理流量，因此需要在防火墙的 GE 1/0/4 接口视图下执行 service-manage ping permit，或者配置放行 Trust 到 Local 的安全策略。」
 
 
 ## 防火墙基本概念：安全策略
